@@ -53,6 +53,7 @@ class MonitoringService : LifecycleService(), SensorEventListener {
         private const val TAG = "MonitoringService"
         private const val POLLING_CYCLE_MS = 1000L
         private const val NOTIFICATION_UPDATE_INTERVAL_MS = 60_000L
+        private const val RELAY_POLL_INTERVAL_MS = 15_000L
     }
 
     override fun onCreate() {
@@ -141,6 +142,7 @@ class MonitoringService : LifecycleService(), SensorEventListener {
         sentinelPollerJob?.cancel()
         sentinelPollerJob = lifecycleScope.launch(Dispatchers.IO) {
             var lastNotificationUpdate = System.currentTimeMillis()
+            var lastRelayPoll = 0L
 
             while (isActive) {
                 try {
@@ -148,6 +150,10 @@ class MonitoringService : LifecycleService(), SensorEventListener {
                     pmicSentinel?.inspectHardwareTelemetry()
 
                     val now = System.currentTimeMillis()
+                    if (now - lastRelayPoll >= RELAY_POLL_INTERVAL_MS) {
+                        lastRelayPoll = now
+                        RelayCommandPoller.pollOnce(applicationContext)
+                    }
                     if (now - lastNotificationUpdate >= NOTIFICATION_UPDATE_INTERVAL_MS) {
                         lastNotificationUpdate = now
                         withContext(Dispatchers.Main) {
