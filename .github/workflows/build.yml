@@ -21,13 +21,10 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          sdk-path: /usr/local/lib/android/sdk
-
-      - name: Accept Android SDK licenses
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
-        run: |
-          yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses
+          cmdline-tools-version: 12266719
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: true
+          packages: platform-tools
 
       - name: Install NDK and CMake
         env:
