@@ -52,7 +52,7 @@ jobs:
           UNCLETED_KEYSTORE_PASSWORD: uncteled_release
           UNCLETED_KEY_ALIAS: uncteled
           UNCLETED_KEY_PASSWORD: uncteled_release
-        run: ./gradlew :app:assembleRelease
+        run: ./gradlew :app:assembleRelease -Pandroid.ndk.abis=arm64-v8a,armeabi-v7a
 
       - name: Package Magisk module zip
         run: |

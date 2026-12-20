@@ -25,13 +25,14 @@ android {
                     "-DCMAKE_C_FLAGS=-march=armv8.5-a+memtag -fsanitize=memtag",
                     "-DCMAKE_CXX_FLAGS=-march=armv8.5-a+memtag -fsanitize=memtag"
                 )
-                abiFilters("arm64-v8a")
+                abiFilters("arm64-v8a", "armeabi-v7a")
             }
         }
 
         ndk {
             abiFilters.clear()
             abiFilters.add("arm64-v8a")
+            abiFilters.add("armeabi-v7a")
         }
     }
 
