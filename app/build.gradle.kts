@@ -21,9 +21,7 @@ android {
             cmake {
                 cppFlags += "-std=c++17"
                 arguments(
-                    "-DANDROID_ARM_MODE=arm",
-                    "-DCMAKE_C_FLAGS=-march=armv8.5-a+memtag -fsanitize=memtag",
-                    "-DCMAKE_CXX_FLAGS=-march=armv8.5-a+memtag -fsanitize=memtag"
+                    "-DANDROID_ARM_MODE=arm"
                 )
                 abiFilters("arm64-v8a", "armeabi-v7a")
             }
