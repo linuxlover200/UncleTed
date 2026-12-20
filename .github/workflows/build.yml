@@ -32,17 +32,14 @@ jobs:
         run: |
           ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager "ndk;30.0.16248370" "cmake;3.22.1"
 
-      - name: Build release APK
+      - name: Build debug APK
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
-          UNCLETED_KEYSTORE_PASSWORD: ${{ secrets.UNCLETED_KEYSTORE_PASSWORD }}
-          UNCLETED_KEY_ALIAS: ${{ secrets.UNCLETED_KEY_ALIAS }}
-          UNCLETED_KEY_PASSWORD: ${{ secrets.UNCLETED_KEY_PASSWORD }}
-        run: ./gradlew :app:assembleRelease
+        run: ./gradlew :app:assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: uncteled-release-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          name: uncteled-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
