@@ -27,9 +27,6 @@
 -keep class com.sun.mail.handlers.** { *; }
 -dontwarn com.sun.mail.**
 
--keepresources META-INF/javamail.*
--keepresources META-INF/mailcap*
-
 # BouncyCastle Cryptographic Provider (Ed25519 Engine)
 -keep class org.bouncycastle.** { *; }
 -dontwarn org.bouncycastle.**
