@@ -37,7 +37,7 @@ jobs:
           ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
           keytool -genkeypair -v \
-            -keystore /tmp/uncleted-release.keystore \
+            -keystore release.keystore \
             -alias uncteled \
             -keyalg RSA \
             -keysize 2048 \
