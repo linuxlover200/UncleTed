@@ -6,17 +6,29 @@ project("uncleted_native")
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Configure Clang Security Flags: ARMv8.5-A MTE, Stack Protectors, and Optimization
-add_compile_options(
-    -march=armv8.5-a+memtag
-    -fsanitize=memtag
-    -fstack-protector-strong
-    -D_FORTIFY_SOURCE=2
-    -O3
-    -Wall
-    -Werror
-    -fPIC
-)
+# Configure Clang Security Flags: ARMv8.5-A MTE (arm64) / ARMv7-A (arm32)
+if(ANDROID_ABI STREQUAL "armeabi-v7a")
+    add_compile_options(
+        -march=armv7-a
+        -fstack-protector-strong
+        -D_FORTIFY_SOURCE=2
+        -O3
+        -Wall
+        -Werror
+        -fPIC
+    )
+else()
+    add_compile_options(
+        -march=armv8.5-a+memtag
+        -fsanitize=memtag
+        -fstack-protector-strong
+        -D_FORTIFY_SOURCE=2
+        -O3
+        -Wall
+        -Werror
+        -fPIC
+    )
+endif()
 
 # Declare native defense library
 add_library(
