@@ -20,17 +20,27 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          sdk-path: /usr/local/lib/android/sdk
+
+      - name: Accept Android SDK licenses
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          JAVA_HOME: ${{ java.setup.jdk }}
+        run: |
+          yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses
 
       - name: Install NDK and CMake
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          JAVA_HOME: ${{ java.setup.jdk }}
         run: |
-          echo "y" | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager "ndk;30.0.16248370" "cmake;3.22.1"
-
-      - name: Accept SDK licenses
-        run: |
-          ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses
+          ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager "ndk;30.0.16248370" "cmake;3.22.1"
 
       - name: Build release APK
         env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          JAVA_HOME: ${{ java.setup.jdk }}
           UNCLETED_KEYSTORE_PASSWORD: ${{ secrets.UNCLETED_KEYSTORE_PASSWORD }}
           UNCLETED_KEY_ALIAS: ${{ secrets.UNCLETED_KEY_ALIAS }}
           UNCLETED_KEY_PASSWORD: ${{ secrets.UNCLETED_KEY_PASSWORD }}
