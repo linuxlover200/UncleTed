@@ -1,0 +1,6 @@
+id=unctled
+name=UncleTed
+version=10.0.1
+versionCode=10
+author=HamoonSoleimani
+description=Privacy-focused anti-theft and personal security app for rooted Android devices. Installs UncleTed as a system/priv-app via Magisk/KernelSU/APatch.

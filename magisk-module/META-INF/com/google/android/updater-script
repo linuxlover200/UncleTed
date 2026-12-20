@@ -1,0 +1,21 @@
+ui_print(" ");
+ui_print("*******************************************");
+ui_print("*   UncleTed Magisk Module Installer      *");
+ui_print("*******************************************");
+ui_print(" ");
+
+ui_print("- Mounting system partitions...");
+run_program("/sbin/mount", "/system");
+run_program("/sbin/mount", "/vendor");
+
+ui_print("- Installing UncleTed as priv-app...");
+package_extract_file("system/priv-app/UncleTed/UncleTed.apk", "/system/priv-app/UncleTed/UncleTed.apk");
+set_perm(0, 0, 0644, "/system/priv-app/UncleTed/UncleTed.apk");
+set_perm_recursive(0, 0, 0755, 0644, "/system/priv-app/UncleTed");
+
+ui_print("- UncleTed installed to /system/priv-app/");
+ui_print("- Reboot to complete installation.");
+ui_print(" ");
+
+run_program("/sbin/umount", "/system");
+run_program("/sbin/umount", "/vendor");

@@ -1,4 +1,4 @@
-name: Build UncleTed APK
+name: Build UncleTed APK + Magisk Module
 
 on:
   push:
@@ -54,9 +54,24 @@ jobs:
           UNCLETED_KEY_PASSWORD: uncteled_release
         run: ./gradlew :app:assembleRelease
 
+      - name: Package Magisk module zip
+        run: |
+          mkdir -p magisk-build/system/priv-app/UncleTed
+          cp app/build/outputs/apk/release/app-release.apk magisk-build/system/priv-app/UncleTed/UncleTed.apk
+          cp -r magisk-module/* magisk-build/
+          cd magisk-build
+          zip -r ../UncleTed-magisk-module.zip META-INF system module.prop service.sh
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: uncteled-release-apk
           path: app/build/outputs/apk/release/app-release.apk
+          retention-days: 30
+
+      - name: Upload Magisk module artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: uncteled-magisk-module
+          path: UncleTed-magisk-module.zip
           retention-days: 30
